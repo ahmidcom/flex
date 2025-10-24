@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Flexbox Mastery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #06d6a0;
+            --accent: #ef476f;
+            --dark: #0f172a;
+            --darker: #0a0f1c;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-dark: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            margin: 2rem 0 1rem;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        /* Example Containers */
+        .example-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .example-preview {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .example-preview:hover {
+            transform: translateY(-5px);
+        }
+
+        .example-code {
+            flex: 1;
+            min-width: 300px;
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            overflow-x: auto;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        pre {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Flex Examples */
+        .flex-container {
+            display: flex;
+            gap: 10px;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 8px;
+            min-height: 150px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .flex-item {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .flex-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Interactive Controls */
+        .interactive-example {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        select,
+        input {
+            padding: 0.75rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Animation Section */
+        .animation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .animation-preview {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animation-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            animation: flexAnimation 3s infinite alternate;
+        }
+
+        @keyframes flexAnimation {
+            0% {
+                transform: translateX(-100px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(0) rotate(90deg);
+            }
+
+            50% {
+                transform: translateX(100px) rotate(180deg);
+            }
+
+            75% {
+                transform: translateX(0) rotate(270deg);
+            }
+
+            100% {
+                transform: translateX(-100px) rotate(360deg);
+            }
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem 1.5rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--error);
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--gray);
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .example-container,
+            .animation-container {
+                flex-direction: column;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>aHmeDax</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#basics">Basics</a></li>
+                    <li><a href="#container">Container</a></li>
+                    <li><a href="#items">Items</a></li>
+                    <li><a href="#examples">Examples</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Master CSS Flexbox with Interactive Examples</h1>
+        <p>Learn modern layout techniques with our comprehensive Flexbox guide. Explore interactive examples, copy
+            ready-to-use code, and test your knowledge.</p>
+        <a href="#intro" class="cta-button">Start Learning <i class="fas fa-arrow-down"></i></a>
+    </section>
+
+    <div class="container">
+        <section id="intro" class="fade-in">
+            <h2>Introduction to Flexbox</h2>
+            <p>Flexbox is a CSS layout module that makes it easier to design flexible and responsive layouts. It
+                provides an efficient way to align and distribute space among items in a container, even when their
+                sizes are unknown or dynamic.</p>
+
+            <div class="example-container">
+                <div class="example-preview">
+                    <h3>Basic Example</h3>
+                    <div class="flex-container" style="justify-content: center; align-items: center;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                </div>
+                <div class="example-code">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                    <pre><code>.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.item {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="basics" class="fade-in">
+            <h2>Flexbox Fundamentals</h2>
+            <p>The Flexbox model consists of two main components:</p>
+            <ul>
+                <li><strong>Flex Container</strong>: The parent element that holds flex items</li>
+                <li><strong>Flex Items</strong>: The direct children of a flex container</li>
+            </ul>
+
+            <div class="example-container">
+                <div class="example-preview">
+                    <h3>Basic Structure</h3>
+                    <div class="flex-container">
+                        <div class="flex-item">Flex Item</div>
+                        <div class="flex-item">Flex Item</div>
+                        <div class="flex-item">Flex Item</div>
+                    </div>
+                </div>
+                <div class="example-code">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                    <pre><code>&lt;div class="flex-container"&gt;
+  &lt;div class="flex-item"&gt;Flex Item&lt;/div&gt;
+  &lt;div class="flex-item"&gt;Flex Item&lt;/div&gt;
+  &lt;div class="flex-item"&gt;Flex Item&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.flex-container {
+  display: flex;
+}
+
+.flex-item {
+  /* Flex item properties */
+}
+&lt;/style&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="container" class="fade-in">
+            <h2>Flex Container Properties</h2>
+            <p>These properties are applied to the flex container to control the layout of its children.</p>
+
+            <h3>flex-direction</h3>
+            <p>Defines the direction of the main axis along which flex items are placed.</p>
+
+            <div class="interactive-example">
+                <h4>Try it yourself:</h4>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="flexDirection">flex-direction:</label>
+                        <select id="flexDirection" onchange="updateFlexExample()">
+                            <option value="row">row (default)</option>
+                            <option value="row-reverse">row-reverse</option>
+                            <option value="column">column</option>
+                            <option value="column-reverse">column-reverse</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex-container" id="directionExample">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+            </div>
+
+            <div class="example-code">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                <pre><code>.container {
+  display: flex;
+  flex-direction: row | row-reverse | column | column-reverse;
+}</code></pre>
+            </div>
+
+            <h3>justify-content</h3>
+            <p>Defines how flex items are distributed along the main axis.</p>
+
+            <div class="interactive-example">
+                <h4>Try it yourself:</h4>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="justifyContent">justify-content:</label>
+                        <select id="justifyContent" onchange="updateFlexExample()">
+                            <option value="flex-start">flex-start (default)</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex-container" id="justifyExample">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                </div>
+            </div>
+
+            <div class="example-code">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                <pre><code>.container {
+  display: flex;
+  justify-content: flex-start | flex-end | center | 
+                   space-between | space-around | space-evenly;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="items" class="fade-in">
+            <h2>Flex Item Properties</h2>
+            <p>These properties are applied directly to flex items within the container.</p>
+
+            <h3>flex-grow</h3>
+            <p>Defines the ability for a flex item to grow relative to other items when extra space is available.</p>
+
+            <div class="interactive-example">
+                <h4>Try it yourself:</h4>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="item1Grow">Item 1 - flex-grow:</label>
+                        <input type="number" id="item1Grow" value="0" min="0" onchange="updateItemProperties()">
+                    </div>
+                    <div class="control-group">
+                        <label for="item2Grow">Item 2 - flex-grow:</label>
+                        <input type="number" id="item2Grow" value="1" min="0" onchange="updateItemProperties()">
+                    </div>
+                    <div class="control-group">
+                        <label for="item3Grow">Item 3 - flex-grow:</label>
+                        <input type="number" id="item3Grow" value="0" min="0" onchange="updateItemProperties()">
+                    </div>
+                </div>
+
+                <div class="flex-container" id="growExample">
+                    <div class="flex-item" id="item1">1</div>
+                    <div class="flex-item" id="item2">2</div>
+                    <div class="flex-item" id="item3">3</div>
+                </div>
+            </div>
+
+            <div class="example-code">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                <pre><code>.item {
+  flex-grow: 0; /* Default value */
+}
+
+.item-2 {
+  flex-grow: 1; /* Will take available space */
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="examples" class="fade-in">
+            <h2>Practical Examples</h2>
+
+            <h3>Flexbox Navigation</h3>
+            <div class="example-container">
+                <div class="example-preview">
+                    <div class="flex-container"
+                        style="justify-content: space-between; align-items: center; padding: 1rem; background: rgba(15, 23, 42, 0.9);">
+                        <div style="color: var(--primary); font-weight: bold; font-size: 1.25rem;">Logo</div>
+                        <div style="display: flex; gap: 1.5rem;">
+                            <div style="color: var(--light);">Home</div>
+                            <div style="color: var(--light);">About</div>
+                            <div style="color: var(--light);">Services</div>
+                            <div style="color: var(--light);">Contact</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-code">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                    <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.logo {
+  color: #8b5cf6;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: #f8fafc;
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Responsive Card Layout</h3>
+            <div class="example-container">
+                <div class="example-preview">
+                    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+                        <div
+                            style="flex: 1 1 250px; background: rgba(30, 41, 59, 0.7); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                            <h4 style="margin-bottom: 0.75rem; color: var(--secondary);">Card 1</h4>
+                            <p style="color: var(--gray);">Card description with some example text content.</p>
+                        </div>
+                        <div
+                            style="flex: 1 1 250px; background: rgba(30, 41, 59, 0.7); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                            <h4 style="margin-bottom: 0.75rem; color: var(--secondary);">Card 2</h4>
+                            <p style="color: var(--gray);">Card description with some example text content.</p>
+                        </div>
+                        <div
+                            style="flex: 1 1 250px; background: rgba(30, 41, 59, 0.7); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                            <h4 style="margin-bottom: 0.75rem; color: var(--secondary);">Card 3</h4>
+                            <p style="color: var(--gray);">Card description with some example text content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-code">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                    <pre><code>.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 250px;
+  background: rgba(30, 41, 59, 0.7);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="animation" class="fade-in">
+            <h2>Flexbox in Action</h2>
+            <p>See how Flexbox can create dynamic and responsive layouts with this animated example.</p>
+
+            <div class="animation-container">
+                <div class="animation-preview">
+                    <div class="animation-box">Flex</div>
+                </div>
+                <div class="example-code">
+                    <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy Code</button>
+                    <pre><code>@keyframes flexAnimation {
+  0% {
+    transform: translateX(-100px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(0) rotate(90deg);
+  }
+  50% {
+    transform: translateX(100px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(0) rotate(270deg);
+  }
+  100% {
+    transform: translateX(-100px) rotate(360deg);
+  }
+}
+
+.animation-box {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #8b5cf6, #ef476f);
+  border-radius: 8px;
+  animation: flexAnimation 3s infinite alternate;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="fade-in">
+            <h2>Test Your Flexbox Knowledge</h2>
+            <div class="quiz-container">
+                <div class="question">
+                    <p>1. Which property defines the direction of the main axis in Flexbox?</p>
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, 'flex-direction')">flex-direction</div>
+                        <div class="option" onclick="checkAnswer(this, 'justify-content')">justify-content</div>
+                        <div class="option" onclick="checkAnswer(this, 'align-items')">align-items</div>
+                        <div class="option" onclick="checkAnswer(this, 'flex-flow')">flex-flow</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>2. What is the default value of flex-direction?</p>
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, 'column')">column</div>
+                        <div class="option" onclick="checkAnswer(this, 'row')">row</div>
+                        <div class="option" onclick="checkAnswer(this, 'row-reverse')">row-reverse</div>
+                        <div class="option" onclick="checkAnswer(this, 'column-reverse')">column-reverse</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>3. Which property is used to align items along the cross axis?</p>
+                    <div class="options">
+                        <div class="option" onclick="checkAnswer(this, 'justify-content')">justify-content</div>
+                        <div class="option" onclick="checkAnswer(this, 'align-items')">align-items</div>
+                        <div class="option" onclick="checkAnswer(this, 'flex-wrap')">flex-wrap</div>
+                        <div class="option" onclick="checkAnswer(this, 'flex-grow')">flex-grow</div>
+                    </div>
+                </div>
+
+                <div id="quizResult" class="result" style="display: none;"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>FlexMaster</span>
+            </div>
+            <div class="footer-links">
+                <a href="#intro">Introduction</a>
+                <a href="#basics">Basics</a>
+                <a href="#container">Container</a>
+                <a href="#items">Items</a>
+                <a href="#examples">Examples</a>
+                <a href="#quiz">Quiz</a>
+            </div>
+            <p class="copyright">© 2023 FlexMaster. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Copy code function
+        function copyCode(button) {
+            const codeElement = button.nextElementSibling;
+            const textArea = document.createElement('textarea');
+            textArea.value = codeElement.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            // Change button text temporarily
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // Update interactive examples
+        function updateFlexExample() {
+            const direction = document.getElementById('flexDirection').value;
+            const justify = document.getElementById('justifyContent').value;
+
+            document.getElementById('directionExample').style.flexDirection = direction;
+            document.getElementById('justifyExample').style.justifyContent = justify;
+        }
+
+        function updateItemProperties() {
+            const item1Grow = document.getElementById('item1Grow').value;
+            const item2Grow = document.getElementById('item2Grow').value;
+            const item3Grow = document.getElementById('item3Grow').value;
+
+            document.getElementById('item1').style.flexGrow = item1Grow;
+            document.getElementById('item2').style.flexGrow = item2Grow;
+            document.getElementById('item3').style.flexGrow = item3Grow;
+        }
+
+        // Quiz functionality
+        let correctAnswers = 0;
+        const totalQuestions = 3;
+
+        function checkAnswer(element, correctValue) {
+            const question = element.parentElement.parentElement;
+            const options = question.querySelectorAll('.option');
+
+            // Prevent answering the same question again
+            if (question.classList.contains('answered')) return;
+            question.classList.add('answered');
+
+            // Check answer
+            if (element.textContent === correctValue) {
+                element.classList.add('correct');
+                correctAnswers++;
+            } else {
+                element.classList.add('incorrect');
+                // Show correct answer
+                options.forEach(option => {
+                    if (option.textContent === correctValue) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+
+            // Show result after answering all questions
+            const answeredQuestions = document.querySelectorAll('.question.answered').length;
+            if (answeredQuestions === totalQuestions) {
+                const resultElement = document.getElementById('quizResult');
+                resultElement.style.display = 'block';
+                resultElement.textContent = `Your Score: ${correctAnswers} out of ${totalQuestions}`;
+
+                if (correctAnswers === totalQuestions) {
+                    resultElement.style.background = 'rgba(16, 185, 129, 0.2)';
+                    resultElement.style.border = '1px solid #10b981';
+                    resultElement.style.color = '#10b981';
+                } else {
+                    resultElement.style.background = 'rgba(239, 68, 68, 0.2)';
+                    resultElement.style.border = '1px solid #ef4444';
+                    resultElement.style.color = '#ef4444';
+                }
+            }
+        }
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
